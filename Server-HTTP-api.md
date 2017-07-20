@@ -33,4 +33,4 @@ All information has specified Access levels
 |:-:|:-:|
 | 1 | Basic information, all members can access it(like login, avatar or some scores) | 
 | 2 | Private information, only specific user can access it(like private documents) |  
-| 3 | Confidential information, this information MUST BE SECURE AND CLIENT MUST USE SECURED CONNECTION WHILE ACCESSING IT! | 
+| 3 | Confidential information, this information MUST BE SECURE AND CLIENT MUST USE SECURED CONNECTION WHILE ACCESSING IT! Token will be valid for an hour! | 
