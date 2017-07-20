@@ -4,7 +4,7 @@ Server will return valid `Content-Length` header for all GET responses.
 
 # Authorization
 This server use OAuth2 authentication type(Bearer HTTP Authorization type). This means that client MUST provide OAuth2 token with all requests to server resources, except login, with `Authorization` header.
-Authorization url is `/api/login`. Parameters are login, password and access level. Key will be expired in 1 day after key generation or after server restart.
+Authorization url is `/api/login`. Parameters are login, password and level(access level). Key will be expired in 1 day after key generation or after server restart.
 ### Response codes
 | Code   |      Meaning      |  Return |
 |----------|:-------------:|------:|
