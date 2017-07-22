@@ -14,11 +14,13 @@ Authorization url is `/api/login`. Parameters are login, password and level(acce
 | 403 |    Server/client doesn't have access to requested access level   |   None |
 ### Example
 Request:
-```GET /login?login=admin&password=test&level=1 HTTP/1.1
+```
+GET /login?login=admin&password=test&level=1 HTTP/1.1
 Connection: keep-alive
 ```
 Response: 
-```HTTP/1.1 200 OK
+```
+HTTP/1.1 200 OK
 Connection: keep-alive
 Content-Length: 16
 Content-Type: text/html; charset=UTF-8
@@ -34,3 +36,56 @@ All information has specified Access levels
 | 1 | Basic information, all members can access it(like login, avatar or some scores) | 
 | 2 | Private information, only specific user can access it(like private documents) |  
 | 3 | Confidential information, this information MUST BE SECURE AND CLIENT MUST USE SECURED CONNECTION WHILE ACCESSING IT! Token will be valid for an hour! | 
+# User
+## `/api/me`
+Return current user from authorization key
+
+| Code   |      Meaning      |  Return |
+|----------|:-------------:|------:|
+| 200 | Ok, no problem | User json model |
+| 401 | Require valid OAuth2 key | None |
+## `/api/who?id=$id$`, where `$id$` is user UUID
+Return User model for id
+
+| Code   |      Meaning      |  Return |
+|----------|:-------------:|------:|
+| 200 | Ok, no problem | User json model |
+| 401 | Require valid OAuth2 key | None |
+# Status
+## `/api/status/chat[?id=$id$]`, where id is user UUID and is optional
+Return chat status for user if `id` is specified, overwise return current user chat status
+
+| Code   |      Meaning      |  Return |
+|----------|:-------------:|------:|
+| 200 | Ok, no problem | ChatStatus json model |
+| 401 | Require valid OAuth2 key | None |
+
+## `/api/status/chat/sync`
+This is a `PUT` request. Synchronize remote status with status, loaded from request Entity
+
+| Code   |      Meaning      |  Return |
+|----------|:-------------:|------:|
+| 200 | Ok, no problem | None |
+| 401 | Require valid OAuth2 key | None |
+| 400 | Request entity not found or is invalid | None |
+
+## `api/status/info`
+If request method is PUT, server synchronize passed InfoStatus entity with remote InfoStatus. If request method is GET, server return current InfoStatus entity
+
+| Code   |      Meaning      |  Return |
+|----------|:-------------:|------:|
+| 200 | Ok, no problem | None or InfoStatus entity |
+| 401 | Require valid OAuth2 key | None |
+| 400 | Request entity not found or is invalid | None |
+| 409 | Status UUID conflict | None |
+
+## `api/status/private`
+If request method is PUT, server synchronize passed PrivateStatus entity with remote PrivateStatus. If request method is GET, server return current PrivateStatus entity
+
+| Code   |      Meaning      |  Return |
+|----------|:-------------:|------:|
+| 200 | Ok, no problem | None or PrivateStatus entity |
+| 401 | Require valid OAuth2 key | None |
+| 400 | Request entity not found or is invalid | None |
+| 409 | Status UUID conflict | None |
+| 403 | Require secure connection | None |
