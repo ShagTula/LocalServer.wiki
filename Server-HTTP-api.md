@@ -45,7 +45,7 @@ Return current user from authorization key
 | 200 | Ok, no problem | User json model |
 | 401 | Require valid OAuth2 key | None |
 ## `/api/who?id=$id$`, where `$id$` is user UUID
-Return User model for id
+Return User model for id without info and private status ids
 
 | Code   |      Meaning      |  Return |
 |----------|:-------------:|------:|
