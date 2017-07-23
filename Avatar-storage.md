@@ -13,4 +13,4 @@ Loading images need OAuth key with public access level. Request must contains en
 | 417 | Prohibited content detected! Ban for 1 hour and report this | Cause |
 
 ## Get image (`/avatar/name.png`, where `name` is image name)
-Return `200` and image on success, 404 if message not found. All messages are accessible directly from internet without any access token!
+Return `200` and image on success, `404` if avatar not found. All messages are accessible directly from internet without any access token!
