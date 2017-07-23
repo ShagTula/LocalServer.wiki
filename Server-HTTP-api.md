@@ -1,6 +1,6 @@
 # Introduction
 It is preferable to use `Keep-Alive` HTTP connection. If you using this way, your client MUST support `Keep-Alive` header!
-Server will return valid `Content-Length` header for all GET responses.
+Server will return valid `Content-Length` header for all GET responses. All models have ETag
 
 # Authorization
 This server use OAuth2 authentication type(Bearer HTTP Authorization type). This means that client MUST provide OAuth2 token with all requests to server resources, except login, with `Authorization` header.
