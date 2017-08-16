@@ -2,7 +2,7 @@
 Avatar storage service provides small storage for avatar images. Avatar is `png` image with `64x64` resolution. Avatar storage API located at `/avatar/`. Null avatar is `/avatar/none.png`.
 # Api
 ## Load image (`/avatar/load?name=string`)
-Loading or updating images require OAuth key with public access level. Request must contains entity, representing png file.
+Loading or updating images require OAuth2 key with public access level. Request must contains entity, representing png file.
 ### Response codes
 | Code | Description | Return |
 |:-:|:-:|:-:|
